@@ -2,54 +2,57 @@
 
 import { Game, GameFramework } from "./index.js";
 
-// start using objects
-class MyGame extends Game {
-    private vx: number = 100;
-    private vy: number = 100;
-    private x: number = 0;
-    private y: number = 0;
+class Rectangle {
+    public x: number;
+    public y: number;
+    public vx: number;
+    public vy: number;
+    private color: string;
 
-    private x2: number = 400;
-    private y2: number = 300;
-    private vx2: number = -150;
-    private vy2: number = 120;
-
-    init(): void {
-
+    public constructor(x: number, y: number, vx: number, vy: number, color: string) {
+        this.x = x;
+        this.y = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.color = color;
     }
 
-    update(deltaTime: number): void {
-        console.log("Delta Time" + deltaTime);
+    public update(deltaTime: number): void {
         this.x += this.vx * deltaTime;
         this.y += this.vy * deltaTime;
 
         if (this.x <= 0 || this.x + 50 >= 800) this.vx = -this.vx;
         if (this.y <= 0 || this.y + 50 >= 600) this.vy = -this.vy;
+    }
 
-        this.x2 += this.vx2 * deltaTime;
-        this.y2 += this.vy2 * deltaTime;
+    public render(ctx: CanvasRenderingContext2D): void {
+        ctx.fillStyle = this.color;
+        ctx.fillRect(this.x, this.y, 50, 50);
+    }
+}
 
-        if (this.x2 <= 0 || this.x2 + 50 >= 800) this.vx2 = -this.vx2;
-        if (this.y2 <= 0 || this.y2 + 50 >= 600) this.vy2 = -this.vy2;
+class MyGame extends Game {
+    private a: Rectangle = new Rectangle(0, 0, 100, 100, "red");
+    private b: Rectangle = new Rectangle(400, 300, -150, 120, "blue");
+    init(): void { }
 
+    update(deltaTime: number): void {
+        this.a.update(deltaTime);
+        this.b.update(deltaTime);
 
-        if (Math.abs(this.x - this.x2) < 50 && Math.abs(this.y - this.y2) < 50) {
-            [this.vx, this.vx2] = [this.vx2, this.vx];
-            [this.vy, this.vy2] = [this.vy2, this.vy];
+        if (Math.abs(this.a.x - this.b.x) < 50 && Math.abs(this.a.y - this.b.y) < 50) {
+            [this.a.vx, this.b.vx] = [this.b.vx, this.a.vx];
+            [this.a.vy, this.b.vy] = [this.b.vy, this.a.vy];
         }
     }
 
     render(ctx: CanvasRenderingContext2D): void {
-        //ctx.clearRect(0, 0, 800, 600); // Clear the canvas
-        ctx.fillStyle = "red";
-        ctx.fillRect(this.x, this.y, 50, 50); // Draw a rectangle at the current position
-
-        ctx.fillStyle = "blue";
-        ctx.fillRect(this.x2, this.y2, 50, 50);
+        // ctx.clearRect(0, 0, 800, 600);
+        this.a.render(ctx);
+        this.b.render(ctx);
     }
 }
 
 const game = new MyGame();
 const framework = new GameFramework(game, 800, 600, "canvas");
 framework.start();
-console.log("test");
