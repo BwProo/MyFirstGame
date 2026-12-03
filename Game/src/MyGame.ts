@@ -2,7 +2,7 @@
 
 import { Game, GameFramework } from "./index.js";
 
-class Rectangle {
+class Circle {
     public x: number;
     public y: number;
     public vx: number;
@@ -26,14 +26,16 @@ class Rectangle {
     }
 
     public render(ctx: CanvasRenderingContext2D): void {
+        ctx.beginPath();
         ctx.fillStyle = this.color;
-        ctx.fillRect(this.x, this.y, 50, 50);
+        ctx.arc(this.x + 25, this.y + 25, 25, 0, Math.PI * 2);
+        ctx.fill();
     }
 }
 
 class MyGame extends Game {
-    private a: Rectangle = new Rectangle(0, 0, 100, 100, "red");
-    private b: Rectangle = new Rectangle(400, 300, -150, 120, "blue");
+    private a: Circle = new Circle(0, 0, 100, 100, "red");
+    private b: Circle = new Circle(400, 300, -150, 120, "blue");
     init(): void { }
 
     update(deltaTime: number): void {
